@@ -91,3 +91,7 @@ h2{margin-top:24px;font-size:1.75rem}
 .add-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .check-row{display:flex;align-items:center;gap:8px;font-weight:800}
 .check-row input{width:20px;height:20px}
+.pw-row{display:flex;gap:8px;align-items:stretch}
+.pw-row input{flex:1;min-width:0}
+.pw-mask{-webkit-text-security:disc}
+.pw-toggle{flex:none;border:2px solid var(--line);background:#fff;color:var(--soft);border-radius:12px;padding:0 14px;font-weight:800;font-size:.92rem;min-width:68px}

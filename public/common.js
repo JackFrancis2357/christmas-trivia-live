@@ -46,6 +46,7 @@ export function live({ url, headers = () => ({}), every = 1000, fastEvery = 650,
   let timer;
   let busy = false;
   let again = false;
+  let paused = false;
   let fails = 0;
   let changed = Date.now();
   let epoch = 0;
@@ -67,6 +68,7 @@ export function live({ url, headers = () => ({}), every = 1000, fastEvery = 650,
       }
     },
     reset() {
+      paused = false;
       rev = -1;
       ans = -1;
       epoch++;
@@ -74,6 +76,7 @@ export function live({ url, headers = () => ({}), every = 1000, fastEvery = 650,
     },
     async poll() {
       clearTimeout(timer);
+      if (paused) return;
       if (busy) {
         again = true;
         return;
@@ -86,7 +89,11 @@ export function live({ url, headers = () => ({}), every = 1000, fastEvery = 650,
           headers: headers(),
           signal: AbortSignal.timeout(7000),
         });
-        if (res.status === 401) return onStatus('signedout');
+        if (res.status === 401) {
+          paused = true;
+          onStatus('signedout');
+          return;
+        }
         if (!res.ok) throw new Error(res.status);
         const s = await res.json();
         if (e === epoch) api.accept(s);
@@ -102,17 +109,19 @@ export function live({ url, headers = () => ({}), every = 1000, fastEvery = 650,
           ? 0
           : Math.max(baseEvery * Math.min(1 + fails, 5), idle > 60 ? 12000 : idle > 15 ? 3500 : 0);
         again = false;
-        if (!document.hidden) timer = setTimeout(api.poll, wait);
+        if (!document.hidden && !paused) timer = setTimeout(api.poll, wait);
       }
     },
   };
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) api.poll();
+    if (!document.hidden && !paused) api.poll();
   });
-  addEventListener('online', () => api.poll());
+  addEventListener('online', () => {
+    if (!paused) api.poll();
+  });
   addEventListener('pointerdown', () => {
-    if (Date.now() - changed > 15 * 60e3) {
+    if (!paused && Date.now() - changed > 15 * 60e3) {
       changed = Date.now();
       api.poll();
     }

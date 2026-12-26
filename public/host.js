@@ -46,14 +46,18 @@ const feed = live({
 });
 
 function renderLogin() {
+  if ($('#pw')) return;
   app.innerHTML = `<div class="hero">
     <div class="badge-wrap"><span class="pill ${demo ? 'gold' : 'red'}">${demo ? 'Practice Demo' : 'Live Party Game'}</span></div>
     <h1>Host Remote</h1>
     <p>Sign in to run the game and upload questions</p>
   </div>
-  <form class="paper" data-form="login">
-    <label for="pw">Host password</label>
-    <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" required>
+  <form class="paper" data-form="login" autocomplete="off">
+    <label for="pw">Host passcode</label>
+    <div class="pw-row">
+      <input id="pw" name="host_code" type="text" class="pw-mask" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" enterkeyhint="go" required>
+      <button type="button" class="pw-toggle" data-act="toggle-pw" aria-pressed="false">Show</button>
+    </div>
     <button class="btn">Sign in</button>
   </form>
   <div class="link-row">
@@ -61,6 +65,7 @@ function renderLogin() {
     <a href="${base}/tv">TV Screen</a>
     <a href="${demo ? '/host' : '/demo/host'}">${demo ? 'Real Game Host' : 'Demo Game Host'}</a>
   </div>`;
+  if (!CSS.supports('-webkit-text-security', 'disc')) $('#pw').type = 'password';
 }
 
 const PHASE_HEAD = {
@@ -460,7 +465,19 @@ app.addEventListener('submit', async (e) => {
 
 app.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
-  if (!b || b.form || b.disabled) return;
+  if (!b || b.disabled) return;
+  if (b.dataset.act === 'toggle-pw') {
+    const pw = $('#pw');
+    if (!pw) return;
+    const shown = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', String(!shown));
+    b.textContent = shown ? 'Show' : 'Hide';
+    if (CSS.supports('-webkit-text-security', 'disc')) pw.classList.toggle('pw-mask', shown);
+    else pw.type = shown ? 'password' : 'text';
+    pw.focus();
+    return;
+  }
+  if (b.form) return;
 
   if (b.dataset.tab) {
     tab = b.dataset.tab;
