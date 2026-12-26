@@ -1,0 +1,93 @@
+main{max-width:680px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.bar h1{font-size:2.1rem;color:#fff;text-shadow:0 2px 0 var(--red)}
+.bar-right{display:flex;align-items:center;gap:8px}
+
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;
+  background:rgba(255,255,255,.12);border-radius:99px;padding:4px;margin-bottom:14px;
+}
+.tabs button{border:0;background:none;border-radius:99px;min-height:44px;font-weight:900;color:var(--cream)}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+
+.stat{padding:16px 18px;margin-bottom:14px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.stat-top b{font-size:1.2rem}
+.stat-clock{font-weight:900;font-variant-numeric:tabular-nums;color:var(--red);font-size:1.15rem}
+.stat .q-prev{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.98rem}
+.stat .q-ans{margin-top:4px;color:var(--green);font-weight:900;font-size:.94rem}
+
+.go{min-height:70px;font-size:1.3rem}
+.warn{font-size:.92rem;text-align:center;margin:10px 0 0;opacity:.88}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row2 .btn{min-height:46px;font-size:.96rem;padding:8px 12px}
+.row2 .btn:only-child{grid-column:1/-1}
+
+h2{margin-top:24px;font-size:1.75rem}
+.roster{list-style:none;padding:4px 0}
+.roster li{
+  display:grid;grid-template-columns:1.6em 1fr auto auto;gap:8px;align-items:center;
+  padding:5px 8px 5px 14px;border-top:1px solid var(--line);
+}
+.roster li:first-child{border:0}
+.roster .c{font-weight:900;letter-spacing:.08em;color:var(--soft);font-size:.9rem}
+.roster .d{color:var(--green);font-weight:900}
+.roster button{border:0;background:none;color:var(--red);font-weight:800;min-height:40px;padding:0 10px}
+
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:22px;text-align:center}
+.links a{color:var(--gold);padding:8px 4px;font-weight:800}
+
+/* Importer & Deck Manager */
+.card{padding:18px;margin-bottom:14px}
+.card h3{font-size:1.2rem;margin-bottom:6px;color:var(--ink)}
+.card .sub{font-size:.92rem;color:var(--soft);margin-bottom:12px}
+
+.dropzone{
+  display:grid;place-items:center;text-align:center;gap:6px;
+  padding:20px 14px;border:2px dashed var(--green);border-radius:14px;
+  background:#f5efe0;color:var(--ink);cursor:pointer;margin-bottom:12px;
+}
+.dropzone:hover,.dropzone.over{background:#e9f4ec;border-color:var(--green-deep)}
+.dropzone b{font-size:1.05rem;color:var(--green)}
+.dropzone span{font-size:.86rem;color:var(--soft)}
+.dropzone input{display:none}
+
+.tpl-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tpl-links a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:99px;background:rgba(11,38,24,.1);
+  color:var(--pine);font-weight:800;font-size:.86rem;text-decoration:none;
+}
+.tpl-links a:hover{background:rgba(11,38,24,.18)}
+
+.paste-box{min-height:130px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;line-height:1.4;margin-bottom:10px}
+
+.warn-box{
+  padding:10px 12px;border-radius:10px;background:#fff0c7;color:#5c3a00;
+  font-size:.88rem;font-weight:800;margin-bottom:10px;
+}
+.warn-box li{margin-left:16px}
+
+.deck-list{display:grid;gap:8px;margin-top:10px}
+.q-item{
+  padding:12px 14px;border-radius:14px;background:var(--paper);color:var(--ink);
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+.q-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.q-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.q-tag{padding:2px 8px;border-radius:99px;font-size:.74rem;font-weight:900;background:#ede1cb;color:var(--ink);text-transform:uppercase}
+.q-tag.x2{background:var(--gold);color:#3b2703}
+.q-actions{display:flex;gap:4px}
+.q-actions button{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:8px;padding:3px 8px;font-size:.82rem;font-weight:900;min-height:30px;
+}
+.q-actions button.del{color:var(--red)}
+.q-item-prompt{font-weight:900;font-size:1rem;line-height:1.25}
+.q-item-ans{margin-top:4px;font-size:.88rem;color:var(--green);font-weight:800}
+
+.add-form{display:grid;gap:10px;margin-top:12px}
+.add-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check-row{display:flex;align-items:center;gap:8px;font-weight:800}
+.check-row input{width:20px;height:20px}
